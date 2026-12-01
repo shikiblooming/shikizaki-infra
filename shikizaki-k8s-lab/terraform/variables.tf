@@ -19,3 +19,9 @@ variable "region" {
   type        = string
   default     = "asia-northeast1"
 }
+
+variable "zone" {
+  description = "ゾーン"
+  type        = string
+  default     = "asia-northeast1-a"
+}
