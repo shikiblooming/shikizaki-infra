@@ -13,3 +13,9 @@ variable "project_id" {
   type        = string
   default     = "shikizaki-k8s-lab"
 }
+
+variable "region" {
+  description = "リージョン"
+  type        = string
+  default     = "asia-northeast1"
+}
