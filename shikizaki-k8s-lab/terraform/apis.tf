@@ -1,8 +1,10 @@
 locals {
   # このプロジェクトで使うAPI
   services = toset([
-    "compute.googleapis.com",   # VPC、Cloud NAT、VM（GKEのノード）
-    "container.googleapis.com", # GKE
+    "compute.googleapis.com",          # VPC、Cloud NAT、VM（GKEのノード）
+    "container.googleapis.com",        # GKE
+    "artifactregistry.googleapis.com", # コンテナイメージの保存
+    "secretmanager.googleapis.com",    # Botのトークンなどの秘密情報
   ])
 }
 
