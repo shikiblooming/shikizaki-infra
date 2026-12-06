@@ -8,6 +8,7 @@ locals {
 
   # シークレットをReadできるKubernetesのServiceAccount
   secret_readers = {
+    "argocd"        = { namespace = "argocd", service_account = "argocd-secrets" }
     "example-hello" = { namespace = "example", service_account = "hello" }
   }
 }
