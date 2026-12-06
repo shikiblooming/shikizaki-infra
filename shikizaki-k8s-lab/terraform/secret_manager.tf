@@ -4,12 +4,14 @@ locals {
     "argocd",
     "discord01-bot",
     "example-hello",
+    "postgres",
   ])
 
   # シークレットをReadできるKubernetesのServiceAccount
   secret_readers = {
     "argocd"        = { namespace = "argocd", service_account = "argocd-secrets" }
     "example-hello" = { namespace = "example", service_account = "hello" }
+    "postgres"      = { namespace = "postgres", service_account = "postgres-secrets" }
   }
 }
 
