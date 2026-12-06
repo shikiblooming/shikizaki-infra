@@ -3,7 +3,13 @@ locals {
   apps = toset([
     "argocd",
     "discord01-bot",
+    "example-hello",
   ])
+
+  # シークレットをReadできるKubernetesのServiceAccount
+  secret_readers = {
+    "example-hello" = { namespace = "example", service_account = "hello" }
+  }
 }
 
 # アプリごとに1つ作り、そのアプリのシークレットは、JSONにまとめて入れる。
@@ -23,4 +29,13 @@ resource "google_secret_manager_secret" "app_env" {
   }
 
   depends_on = [google_project_service.this]
+}
+
+resource "google_secret_manager_secret_iam_member" "app_env_reader" {
+  for_each = local.secret_readers
+
+  project   = google_project.this.project_id
+  secret_id = google_secret_manager_secret.app_env[each.key].secret_id
+  role      = "roles/secretmanager.secretAccessor"
+  member    = "principal://iam.googleapis.com/projects/${google_project.this.number}/locations/global/workloadIdentityPools/${google_project.this.project_id}.svc.id.goog/subject/ns/${each.value.namespace}/sa/${each.value.service_account}"
 }
