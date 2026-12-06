@@ -1,0 +1,18 @@
+applications:
+  root:
+    namespace: argocd
+    project: default
+    source:
+      repoURL: https://github.com/shikiblooming/shikizaki-gitops.git
+      targetRevision: main
+      path: .
+      directory:
+        recurse: true
+        include: "{projects/*.yaml,apps/*/*/application.yaml}"
+    destination:
+      server: https://kubernetes.default.svc
+      namespace: argocd
+    syncPolicy:
+      automated:
+        prune: true
+        selfHeal: true
