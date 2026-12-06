@@ -1,6 +1,7 @@
 locals {
   # シークレットを使うアプリ
   apps = toset([
+    "argocd",
     "discord01-bot",
   ])
 }
