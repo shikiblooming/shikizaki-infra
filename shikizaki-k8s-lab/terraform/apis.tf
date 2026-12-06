@@ -5,6 +5,8 @@ locals {
     "container.googleapis.com",        # GKE
     "artifactregistry.googleapis.com", # コンテナイメージの保存
     "secretmanager.googleapis.com",    # Botのトークンなどの秘密情報
+    "iam.googleapis.com",              # Workload Identity Federation（GitHub Actionsからのpush）
+    "sts.googleapis.com",              # GitHub ActionsのトークンをGoogle Cloudのトークンに交換する
   ])
 }
 
