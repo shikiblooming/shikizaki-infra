@@ -1,0 +1,13 @@
+# このファイルを `terraform.tfvars` という名前でコピーして、実際の値を書く（コミット禁止）
+# メールアドレスをパブリックリポジトリに載せないため、参加者の情報はここにだけ書く
+members = {
+  alice = {
+    email      = "alice@example.com"
+    namespaces = ["example"]
+  }
+  # すべてのnamespaceを見られるようにする場合
+  bob = {
+    email          = "bob@example.com"
+    all_namespaces = true
+  }
+}
