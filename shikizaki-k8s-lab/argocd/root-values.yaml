@@ -8,7 +8,7 @@ applications:
       path: .
       directory:
         recurse: true
-        include: "{projects/*.yaml,platform/*.yaml,apps/*/*/application.yaml}"
+        include: "{projects/*.yaml,platform/*/application.yaml,apps/*/*/application.yaml}"
     destination:
       server: https://kubernetes.default.svc
       namespace: argocd
