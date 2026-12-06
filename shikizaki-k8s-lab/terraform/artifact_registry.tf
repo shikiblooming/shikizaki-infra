@@ -2,6 +2,12 @@ locals {
   # コンテナイメージのリポジトリ。AppProjectごとに1つ作り、名前はAppProjectと同じにする
   # Artifact Registryの権限はリポジトリ単位でしか付けられないため、pushできる範囲を分けるために分ける
   image_repositories = toset([])
+
+  # イメージをpushしてよいGitHubのリポジトリ。キーは <AppProject>-<アプリ>
+  # repository：pushする先（上のimage_repositoriesのどれか）
+  # github_repository_id：アプリのGitHubリポジトリの数字のID（`gh api repos/<持ち主>/<リポジトリ> --jq .id` で調べる）
+  # 持ち主のGitHubアカウントは、github_actions.tfのgithub_owner_idsにも入れる
+  image_pushers = {}
 }
 
 resource "google_artifact_registry_repository" "app" {
@@ -42,4 +48,16 @@ resource "google_artifact_registry_repository_iam_member" "gke_node_reader" {
   repository = each.value.name
   role       = "roles/artifactregistry.reader"
   member     = google_service_account.gke_node.member
+}
+
+# アプリのリポジトリのGitHub Actionsだけが、そのAppProjectのリポジトリにpushできる
+# サービスアカウントを作らず、Workload Identity Federationの主体（リポジトリのID）に直接付ける
+resource "google_artifact_registry_repository_iam_member" "github_writer" {
+  for_each = local.image_pushers
+
+  project    = google_artifact_registry_repository.app[each.value.repository].project
+  location   = google_artifact_registry_repository.app[each.value.repository].location
+  repository = google_artifact_registry_repository.app[each.value.repository].name
+  role       = "roles/artifactregistry.writer"
+  member     = "principalSet://iam.googleapis.com/${google_iam_workload_identity_pool.github.name}/attribute.repository_id/${each.value.github_repository_id}"
 }
