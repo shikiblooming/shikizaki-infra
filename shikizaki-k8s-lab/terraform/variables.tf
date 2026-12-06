@@ -25,3 +25,9 @@ variable "zone" {
   type        = string
   default     = "asia-northeast1-a"
 }
+
+variable "node_pool_running" {
+  description = "Nodeプールの自動スケールをオンにして、稼働させるかどうか（falseにすると自動スケールをオフにして0台にする"
+  type        = bool
+  default     = true
+}

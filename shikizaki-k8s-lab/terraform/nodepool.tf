@@ -20,10 +20,16 @@ resource "google_container_node_pool" "general" {
   cluster  = google_container_cluster.main.name
 
   initial_node_count = 1
-  autoscaling {
-    total_min_node_count = 1
-    total_max_node_count = 2
-    location_policy      = "ANY"
+
+  node_count = var.node_pool_running ? null : 0
+
+  dynamic "autoscaling" {
+    for_each = var.node_pool_running ? [1] : []
+    content {
+      total_min_node_count = 1
+      total_max_node_count = 2
+      location_policy      = "ANY"
+    }
   }
 
   management {
