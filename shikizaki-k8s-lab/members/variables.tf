@@ -26,6 +26,8 @@ variable "members" {
     # trueにすると、argocdやkube-systemも含めたすべてのnamespaceで同じことができる（今後増えるnamespaceも含む）
     # execでArgo CDやESOのPodに入れるため、実質的に管理者と同じになる
     all_namespaces = optional(bool, false)
+    # 値を入れられるSecret Managerの箱（例：example-hello-env）
+    secrets = optional(list(string), [])
   }))
   default = {}
 }

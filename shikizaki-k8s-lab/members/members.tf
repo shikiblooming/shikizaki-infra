@@ -11,6 +11,28 @@ locals {
       ]
     ]) : pair.key => pair
   }
+
+  member_secrets = {
+    for pair in flatten([
+      for name, m in var.members : [
+        for s in m.secrets : {
+          key    = "${name}/${s}"
+          email  = m.email
+          secret = s
+        }
+      ]
+    ]) : pair.key => pair
+  }
+}
+
+# 値の追加と、古いバージョンの一覧・無効化・破棄ができる
+resource "google_secret_manager_secret_iam_member" "secret_version_manager" {
+  for_each = local.member_secrets
+
+  project   = var.project_id
+  secret_id = each.value.secret
+  role      = "roles/secretmanager.secretVersionManager"
+  member    = "user:${each.value.email}"
 }
 
 resource "google_project_iam_member" "cluster_viewer" {

@@ -4,6 +4,7 @@ members = {
   alice = {
     email      = "alice@example.com"
     namespaces = ["example"]
+    secrets    = ["example-hello-env"]
   }
   # すべてのnamespaceを見られるようにする場合
   bob = {
