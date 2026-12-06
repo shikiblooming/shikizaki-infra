@@ -57,4 +57,10 @@ resource "google_container_node_pool" "general" {
   }
 
   depends_on = [google_project_iam_member.gke_node_default]
+
+  lifecycle {
+    # 0台に縮めると、GKE側の初期台数も0になる。この値の違いはノードプールの作り直しになるため、無視する
+    # （初期台数は、ノードプールを作るときにしか使わない）
+    ignore_changes = [initial_node_count]
+  }
 }
