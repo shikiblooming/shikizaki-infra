@@ -1,10 +1,18 @@
-resource "google_artifact_registry_repository" "apps" {
+locals {
+  # コンテナイメージのリポジトリ。AppProjectごとに1つ作り、名前はAppProjectと同じにする
+  # Artifact Registryの権限はリポジトリ単位でしか付けられないため、pushできる範囲を分けるために分ける
+  image_repositories = toset([])
+}
+
+resource "google_artifact_registry_repository" "app" {
+  for_each = local.image_repositories
+
   project       = google_project.this.project_id
   location      = var.region
-  repository_id = "apps"
+  repository_id = each.key
   format        = "DOCKER"
 
-  # 保存容量の無料枠は0.5GBまでであることを考慮して削除ポリシーを設定する。
+  # 保存容量の無料枠は0.5GBまで（請求先アカウント全体で）であることを考慮して削除ポリシーを設定する。
   # Pushしてから30日間経過している場合は削除するが、イメージごとに最新から5個は必ず残す。
   cleanup_policy_dry_run = false
   cleanup_policies {
@@ -25,11 +33,13 @@ resource "google_artifact_registry_repository" "apps" {
   depends_on = [google_project_service.this]
 }
 
-# ノードがこのリポジトリからイメージをpullするための権限。
+# ノードがリポジトリからイメージをpullするための権限
 resource "google_artifact_registry_repository_iam_member" "gke_node_reader" {
-  project    = google_artifact_registry_repository.apps.project
-  location   = google_artifact_registry_repository.apps.location
-  repository = google_artifact_registry_repository.apps.name
+  for_each = google_artifact_registry_repository.app
+
+  project    = each.value.project
+  location   = each.value.location
+  repository = each.value.name
   role       = "roles/artifactregistry.reader"
   member     = google_service_account.gke_node.member
 }
