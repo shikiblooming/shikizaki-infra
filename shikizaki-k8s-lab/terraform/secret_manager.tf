@@ -33,6 +33,7 @@ resource "google_secret_manager_secret" "app_env" {
   replication {
     user_managed {
       replicas {
+        # 作成後は変えられない。変えると作り直しになり、入れた値も消える
         location = var.region
       }
     }
@@ -59,6 +60,7 @@ resource "google_secret_manager_secret" "app_db" {
   replication {
     user_managed {
       replicas {
+        # 作成後は変えられない。変えると作り直しになり、入れた値も消える
         location = var.region
       }
     }

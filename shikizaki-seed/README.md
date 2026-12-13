@@ -10,9 +10,9 @@ Terraformを使う際、stateの置き場所が必要となるため、このプ
 
 | 項目 | 設定 |
 |---|---|
-| バケット名 | shikizaki-tfstate |
+| バケット名 | shikizaki-tfstate-osaka |
 | ロケーションタイプ | Region |
-| リージョン | asia-northeast1 (東京) |
+| リージョン | asia-northeast2 (大阪) |
 | ストレージクラス | Standard |
 | 階層的な名前空間 | 無効 |
 | Rapid Cache | 無効 |

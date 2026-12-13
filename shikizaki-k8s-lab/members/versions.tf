@@ -13,7 +13,7 @@ terraform {
   }
 
   backend "gcs" {
-    bucket = "shikizaki-tfstate"
+    bucket = "shikizaki-tfstate-osaka"
     prefix = "shikizaki-k8s-lab-members"
   }
 }

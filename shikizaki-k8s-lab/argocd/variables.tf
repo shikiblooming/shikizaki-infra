@@ -7,7 +7,7 @@ variable "project_id" {
 variable "zone" {
   description = "クラスタのゾーン"
   type        = string
-  default     = "asia-northeast1-a"
+  default     = "asia-northeast2-a"
 }
 
 variable "cluster_name" {

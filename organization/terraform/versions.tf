@@ -10,7 +10,7 @@ terraform {
 
   # stateはshikizaki-seedプロジェクトのバケットに設置
   backend "gcs" {
-    bucket = "shikizaki-tfstate"
+    bucket = "shikizaki-tfstate-osaka"
     prefix = "organization"
   }
 }

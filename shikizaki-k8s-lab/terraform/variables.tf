@@ -17,13 +17,13 @@ variable "project_id" {
 variable "region" {
   description = "リージョン"
   type        = string
-  default     = "asia-northeast1"
+  default     = "asia-northeast2"
 }
 
 variable "zone" {
   description = "ゾーン"
   type        = string
-  default     = "asia-northeast1-a"
+  default     = "asia-northeast2-a"
 }
 
 variable "node_pool_running" {
